@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERAKI | Tienda de Ropa Online</title>
+    <style>
+        /* --- NUEVA PALETA DE COLORES: NEGRO, DORADO Y ROJO --- */
+        :root {
+            --primario: #0a0a0a;        /* Negro absoluto de fondo */
+            --tarjetas: #141414;        /* Negro más claro para las tarjetas */
+            --secundario: #a3a3a3;      /* Gris plata suave para textos secundarios */
+            --blanco: #ffffff;          /* Blanco puro para contrastes de texto */
+            --acento: #dfb76c;          /* Dorado brillante elegante */
+            --acento-oscuro: #b89149;   /* Dorado oscuro para transiciones */
+            --logo-color: #e52b2b;      /* Rojo vibrante y sofisticado para el logo */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--primario);
+            color: var(--blanco);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primario);
+            border-bottom: 1px solid #26231e;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 20px; /* Más espaciado arriba y abajo */
+        }
+
+        /* LOGO MÁS GRANDE Y ROJO */
+        .logo {
+            font-size: 38px; /* Tamaño incrementado */
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            cursor: pointer;
+            color: var(--logo-color);
+            text-shadow: 0 0 10px rgba(229, 43, 43, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .logo:hover {
+            transform: scale(1.03);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--blanco);
+            font-weight: 500;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover {
+            color: var(--acento);
+        }
+
+        /* --- CONTENEDOR DE PÁGINAS --- */
+        .page {
+            display: none;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- BOTONES PREMIUM --- */
+        .btn {
+            background-color: var(--acento);
+            color: var(--primario);
+            padding: 12px 30px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            border: 2px solid var(--acento);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--acento);
+        }
+
+        /* --- SECCIÓN 1: INICIO (HERO) --- */
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--blanco);
+            text-align: center;
+            margin-bottom: 50px;
+            border-radius: 4px;
+            border: 1px solid #332b1d;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            letter-spacing: 7px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        /* --- SECCIÓN 2: TIENDA (PRODUCTOS) --- */
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 35px;
+        }
+
+        .card-producto {
+            background: var(--tarjetas);
+            border: 1px solid #262118; /* Borde sutil dorado/oscuro */
+            border-radius: 6px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 20px;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .card-producto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(223, 183, 108, 0.1);
+            border-color: var(--acento);
+        }
+
+        .card-producto .img-container {
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .card-producto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+            opacity: 0.9;
+        }
+
+        .card-producto:hover img {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        .card-producto h3 {
+            margin: 15px 10px 5px;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: var(--blanco);
+        }
+
+        .card-producto .precio {
+            color: var(--acento);
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- SECCIÓN 3: NOSOTROS --- */
+        .nosotros-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            background-color: var(--tarjetas);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #262118;
+        }
+
+        .nosotros-content img {
+            width: 45%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #332b1d;
+        }
+
+        .significado-box {
+            background-color: #1a1712;
+            padding: 25px;
+            border-left: 4px solid var(--acento);
+            margin-top: 20px;
+        }
+
+        /* --- SECCIÓN 4: CONTACTO --- */
+        .contacto-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--tarjetas);
+            padding: 40px;
+            border-radius: 6px;
+            border: 1px solid #262118;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            color: var(--acento);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            background-color: var(--primario);
+            color: var(--blanco);
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--acento);
+        }
+
+        /* --- SECCIÓN 5: CARRITO --- */
+        .carrito-container {
+            background: var(--tarjetas);
+            border: 1px solid #262118;
+            border-radius: 6px;
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tabla-carrito {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .tabla-carrito th {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 2px solid #332b1d;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: var(--acento);
+        }
+
+        .tabla-carrito td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #222;
+        }
+
+        .carrito-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .carrito-item-info img {
+            width: 60px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .btn-eliminar {
+            background: none;
+            border: none;
+            color: #ff5252;
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: underline;
+        }
+
+        .total-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-top: 2px solid #332b1d;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .total-precio {
+            color: var(--acento);
+            font-size: 22px;
+        }
+
+        .carrito-acciones {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .carrito-vacio {
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #050505;
+            color: var(--secundario);
+            text-align: center;
+            padding: 40px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-top: 80px;
+            border-top: 2px solid var(--acento);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="switchPage('inicio')">MERAKI</div>
+            <nav>
+                <ul>
+                    <li><a onclick="switchPage('inicio')">Inicio</a></li>
+                    <li><a onclick="switchPage('tienda')">Tienda</a></li>
+                    <li><a onclick="switchPage('nosotros')">Nosotros</a></li>
+                    <li><a onclick="switchPage('contacto')">Contacto</a></li>
+                    <li><a onclick="switchPage('carrito')" id="cart-nav-item" style="font-weight: bold; color: var(--acento);">Carrito (0)</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div id="inicio" class="page active">
+        <div class="hero">
+            <h1>MERAKI STORE</h1>
+            <p style="margin-bottom: 25px; letter-spacing: 3px; font-size: 18px; color: #f0f0f0;">Ropa con alma, creatividad y esencia.</p>
+            <button class="btn" onclick="switchPage('tienda')">Ver Colección Completa</button>
+        </div>
+        <h2 style="text-align: center; margin-bottom: 35px; letter-spacing: 3px; font-weight: 300; color: var(--acento);">PRODUCTOS DESTACADOS</h2>
+        
+        <div class="grid-productos">
+            <div class="card-producto">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=500&auto=format&fit=crop" alt="Abrigo Meraki">
+                </div>
+                <h3>Abrigo Minimalista Arena</h3>
+                <p class="precio">$89.99 USD</p>
+                <button class="btn" onclick="agregarAlCarrito(1, 'Abrigo Minimalista Arena', 89.99, 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=500&auto=format&fit=crop')">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=500&auto=format&fit=crop" alt="Vestido Casual">
+                </div>
+                <h3>Vestido Casual Verano</h3>
+                <p class="precio">$55.00 USD</p>
+                <button class="btn" onclick="agregarAlCarrito(2, 'Vestido Casual Verano', 55.00, 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=500&auto=format&fit=crop')">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1595959183075-c1d09e7a9cf1?q=80&w=500&auto=format&fit=crop" alt="Sudadera Premium">
+                </div>
+                <h3>Sudadera Confort Meraki</h3>
+                <p class="precio">$42.50 USD</p>
+                <button class="btn" onclick="agregarAlCarrito(5, 'Sudadera Confort Meraki', 42.50, 'https://images.unsplash.com/photo-1595959183075-c1d09e7a9cf1?q=80&w=500&auto=format&fit=crop')">Añadir al carrito</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="tienda" class="page">
+        <h2 style="text-align: center; margin-bottom: 40px; letter-spacing: 3px; font-weight: 300; color: var(--acento);">NUESTRA COLECCIÓN COMPLETA</h2>
+        <div class="grid-productos">
+            <div class="card-producto">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=500&auto=format&fit=crop" alt="Abrigo">
+                </div>
+                <h3>Abrigo Minimalista Arena</h3>
+                <p class="precio">$89.99 USD</p>
+                <button class="btn" onclick="agregarAlCarrito(1, 'Abrigo Minimalista Arena', 89.99, 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=500&auto=format&fit=crop')">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=500&auto=format&fit=crop" alt="Vestido">
+                </div>
+                <h3>Vestido Casual Verano</h3>
+                <p class="precio">$55.00 USD</p>
+                <button class="btn" onclick="agregarAlCarrito(2, 'Vestido Casual Verano', 55.00, 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=500&auto=format&fit=crop')">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=500&auto=format&fit=crop" alt="Blusa">
+                </div>
+                <h3>Blusa de Lino Blanca</h3>
+                <p class="precio">$34.50 USD</p>
+                <button class="btn" onclick="agregarAlCarrito(3, 'Blusa de Lino Blanca', 34.50, 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=500&auto=format&fit=crop')">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=500&auto=format&fit=crop" alt="Jeans">
+                </div>
+                <h3>Jeans Denim Premium</h3>
+                <p class="precio">$65.00 USD</p>
+                <button class="btn" onclick="agregarAlCarrito(4, 'Jeans Denim Premium', 65.00, 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=500&auto=format&fit=crop')">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1595959183075-c1d09e7a9cf1?q=80&w=500&auto=format&fit=crop" alt="Sudadera">
+                </div>
+                <h3>Sudadera Confort Meraki</h3>
+                <p class="precio">$42.50 USD</p>
+                <button class="btn" onclick="agregarAlCarrito(5, 'Sudadera Confort Meraki', 42.50, 'https://images.unsplash.com/photo-1595959183075-c1d09e7a9cf1?q=80&w=500&auto=format&fit=crop')">Añadir al carrito</button>
+            </div>
+            <div class="card-producto">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?q=80&w=500&auto=format&fit=crop" alt="Camisa">
+                </div>
+                <h3>Cárdigan Oversize Knit</h3>
+                <p class="precio">$72.00 USD</p>
+                <button class="btn" onclick="agregarAlCarrito(6, 'Cárdigan Oversize Knit', 72.00, 'https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?q=80&w=500&auto=format&fit=crop')">Añadir al carrito</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="nosotros" class="page">
+        <h2 style="text-align: center; margin-bottom: 40px; letter-spacing: 3px; font-weight: 300; color: var(--acento);">SOBRE MERAKI</h2>
+        <div class="nosotros-content">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800&auto=format&fit=crop" alt="Sobre Nosotros">
+            <div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; font-weight: 400; color: var(--acento);">Nuestra Esencia</h3>
+                <p style="font-size: 16px; margin-bottom: 20px; color: var(--blanco);">Nuestra marca nació con el deseo de ofrecer prendas atemporales de la más alta calidad, diseñadas para quienes buscan un estilo sofisticado, minimalista y consciente con el entorno.</p>
+                
+                <div class="significado-box">
+                    <p style="font-size: 18px; font-weight: bold; color: var(--acento); margin-bottom: 8px;">¿Qué significa MERAKI?</p>
+                    <p style="color: var(--secundario); font-style: italic;">Es una hermosa palabra de origen griego clásico <strong>(μεράκι)</strong> que no tiene una traducción directa al español. Significa <strong>hacer algo con amor, con alma y con absoluta creatividad</strong>; poner una parte de ti mismo, de tu propia esencia y espíritu, en todo aquello que creas o realizas.</p>
+                </div>
+                <p style="color: var(--secundario); margin-top: 20px; font-size: 14px;">Cada costura, cada textil seleccionado y cada diseño en nuestra tienda lleva plasmado ese concepto: prendas hechas con el alma para acompañarte en tu día a día.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="contacto" class="page">
+        <h2 style="text-align: center; margin-bottom: 40px; letter-spacing: 3px; font-weight: 300; color: var(--acento);">CONTÁCTANOS</h2>
+        <div class="contacto-container">
+            <form onsubmit="event.preventDefault(); alert('¡Mensaje enviado con éxito! Nos pondremos en contacto pronto.'); this.reset();">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" required placeholder="Ej. Ana Martínez">
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" required placeholder="ejemplo@correo.com">
+                </div>
+                <div class="form-group">
+                    <label>Mensaje</label>
+                    <textarea rows="5" required placeholder="¿En qué podemos ayudarte?"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Enviar Mensaje</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="carrito" class="page">
+        <h2 style="text-align: center; margin-bottom: 40px; letter-spacing: 3px; font-weight: 300; color: var(--acento);">TU CARRITO DE COMPRAS</h2>
+        
+        <div id="contenedor-carrito-dinamico">
+            </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 MERAKI STORE. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // --- SISTEMA DE NAVEGACIÓN ---
+        function switchPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            if(pageId === 'carrito') {
+                renderizarCarrito();
+            }
+        }
+
+        // --- SISTEMA DEL CARRITO DE COMPRAS ---
+        let carrito = [];
+
+        function agregarAlCarrito(id, nombre, precio, imagen) {
+            const productoExistente = carrito.find(item => item.id === id);
+
+            if (productoExistente) {
+                productoExistente.cantidad += 1;
+            } else {
+                carrito.push({
+                    id: id,
+                    nombre: nombre,
+                    precio: precio,
+                    imagen: imagen,
+                    amount: precio,
+                    cantidad: 1
+                });
+            }
+
+            actualizarContadorMenu();
+            alert(`¡"${nombre}" se ha añadido correctamente al carrito!`);
+        }
+
+        function eliminarDelCarrito(id) {
+            carrito = carrito.filter(item => item.id !== id);
+            actualizarContadorMenu();
+            renderizarCarrito();
+        }
+
+        function vaciarCarrito() {
+            if(confirm('¿Estás seguro de que deseas vaciar tu carrito?')) {
+                carrito = [];
+                actualizarContadorMenu();
+                renderizarCarrito();
+            }
+        }
+
+        function actualizarContadorMenu() {
+            const totalArticulos = carrito.reduce((total, item) => total + item.cantidad, 0);
+            document.getElementById('cart-nav-item').innerText = `Carrito (${totalArticulos})`;
+        }
+
+        function realizarCompra() {
+            alert('¡Procesando tu orden! Gracias por comprar en MERAKI STORE.\nTu pedido ha sido registrado con éxito.');
+            carrito = [];
+            actualizarContadorMenu();
+            switchPage('inicio');
+        }
+
+        function renderizarCarrito() {
+            const contenedor = document.getElementById('contenedor-carrito-dinamico');
+            
+            if (carrito.length === 0) {
+                contenedor.innerHTML = `
+                    <div class="carrito-vacio">
+                        <p style="font-size: 18px; color: var(--secundario); margin-bottom: 25px;">Tu carrito actualmente está vacío.</p>
+                        <button class="btn" onclick="switchPage('tienda')">Volver a la tienda</button>
+                    </div>
+                `;
+                return;
+            }
+
+            let subtotal = 0;
+            let filasHtml = '';
+
+            carrito.forEach(item => {
+                const totalPorProducto = item.precio * item.cantidad;
+                subtotal += totalPorProducto;
+
+                filasHtml += `
+                    <tr>
+                        <td>
+                            <div class="carrito-item-info">
+                                <img src="${item.imagen}" alt="${item.nombre}">
+                                <div>
+                                    <strong style="color: white;">${item.nombre}</strong><br>
+                                    <button class="btn-eliminar" onclick="eliminarDelCarrito(${item.id})">Eliminar</button>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="color: #ccc;">$${item.precio.toFixed(2)} USD</td>
+                        <td style="text-align: center; color: #ccc;">${item.cantidad}</td>
+                        <td style="font-weight: bold; color: var(--acento);">$${totalPorProducto.toFixed(2)} USD</td>
+                    </tr>
+                `;
+            });
+
+            contenedor.innerHTML = `
+                <div class="carrito-container">
+                    <table class="tabla-carrito">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th style="text-align: center;">Cant.</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${filasHtml}
+                        </tbody>
+                    </table>
+                    
+                    <div class="total-container">
+                        <span style="color: white;">Total de tu Compra:</span>
+                        <span class="total-precio">$${subtotal.toFixed(2)} USD</span>
+                    </div>
+
+                    <div class="carrito-acciones">
+                        <button class="btn" style="border-color: #ff5252; color: #ff5252; background: transparent;" onclick="vaciarCarrito()">Vaciar Carrito</button>
+                        <button class="btn" onclick="realizarCompra()">Proceder al Pago / Comprar</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        renderizarCarrito();
+    </script>
+</body>
+</html>
